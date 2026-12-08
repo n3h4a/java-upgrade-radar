@@ -1,0 +1,150 @@
+[
+ {
+  "id": "petclinic",
+  "name": "spring-petclinic",
+  "repo": "https://github.com/spring-projects/spring-petclinic",
+  "description": "Spring PetClinic: the reference Spring Boot app, Boot 2.7 and Java 8 on the day before \"Migrate to Spring Boot 3\".",
+  "eval": {
+   "named": 17,
+   "changed": 15,
+   "correct": 15,
+   "precision": "88.2%",
+   "recall": "100.0%",
+   "set": "tuning"
+  },
+  "compare": "https://github.com/spring-projects/spring-petclinic/commit/1315cf6",
+  "commitNote": "Snapshot: spring-projects/spring-petclinic at 1315cf6^; migration: 1315cf6.",
+  "file": "petclinic.json"
+ },
+ {
+  "id": "petclinic-microservices",
+  "name": "spring-petclinic-microservices",
+  "repo": "https://github.com/spring-petclinic/spring-petclinic-microservices",
+  "description": "Eight Spring Cloud services on Boot 2.6, Hoxton-era Sleuth and Java 8.",
+  "eval": {
+   "named": 19,
+   "changed": 23,
+   "correct": 19,
+   "precision": "100.0%",
+   "recall": "82.6%",
+   "set": "tuning"
+  },
+  "compare": "https://github.com/spring-petclinic/spring-petclinic-microservices/commit/5786d53",
+  "commitNote": "Snapshot: spring-petclinic/spring-petclinic-microservices at 5786d53^; migration: 5786d53.",
+  "file": "petclinic-microservices.json"
+ },
+ {
+  "id": "mall-swarm",
+  "name": "mall-swarm",
+  "repo": "https://github.com/macrozheng/mall-swarm",
+  "description": "A large e-commerce microservice system: MyBatis, Elasticsearch, OAuth2, Knife4j. 86,000 lines.",
+  "eval": {
+   "named": 196,
+   "changed": 327,
+   "correct": 196,
+   "precision": "100.0%",
+   "recall": "59.9%",
+   "set": "tuning"
+  },
+  "compare": "https://github.com/macrozheng/mall-swarm/commit/9ed1453",
+  "commitNote": "Snapshot: macrozheng/mall-swarm at 9ed1453^; migration: 9ed1453.",
+  "file": "mall-swarm.json"
+ },
+ {
+  "id": "fineract",
+  "name": "fineract",
+  "repo": "https://github.com/apache/fineract",
+  "description": "Apache Fineract, core banking for financial inclusion: 4,300 source files, Gradle. Held out.",
+  "eval": {
+   "named": 736,
+   "changed": 738,
+   "correct": 717,
+   "precision": "97.4%",
+   "recall": "97.2%",
+   "set": "held-out"
+  },
+  "compare": "https://github.com/apache/fineract/compare/84abf365c%5E...bc4b70764",
+  "commitNote": "Snapshot: apache/fineract at 84abf365c^; migration: bc4b70764.",
+  "file": "fineract.json"
+ },
+ {
+  "id": "petclinic-rest",
+  "name": "spring-petclinic-rest",
+  "repo": "https://github.com/spring-petclinic/spring-petclinic-rest",
+  "description": "\"upgrading to SpringBoot v3\"",
+  "eval": {
+   "named": 36,
+   "changed": 36,
+   "correct": 35,
+   "precision": "97.2%",
+   "recall": "97.2%",
+   "set": "tuning"
+  },
+  "compare": "https://github.com/spring-petclinic/spring-petclinic-rest/commit/b3c928e",
+  "commitNote": "Snapshot: spring-petclinic/spring-petclinic-rest at b3c928e^; migration: b3c928e."
+ },
+ {
+  "id": "spring-boot-admin",
+  "name": "spring-boot-admin",
+  "repo": "https://github.com/codecentric/spring-boot-admin",
+  "description": "\"spring boot 3 migration\" (squashed PR, 670 files incl. UI and docs)",
+  "eval": {
+   "named": 35,
+   "changed": 131,
+   "correct": 34,
+   "precision": "97.1%",
+   "recall": "26.0%",
+   "set": "tuning"
+  },
+  "compare": "https://github.com/codecentric/spring-boot-admin/commit/0705d47a",
+  "commitNote": "Snapshot: codecentric/spring-boot-admin at 0705d47a^; migration: 0705d47a."
+ },
+ {
+  "id": "petclinic-kotlin",
+  "name": "spring-petclinic-kotlin",
+  "repo": "https://github.com/spring-petclinic/spring-petclinic-kotlin",
+  "description": "Kotlin + Gradle Kotlin DSL (merge of the spring-boot-3 PR)",
+  "eval": {
+   "named": 19,
+   "changed": 18,
+   "correct": 18,
+   "precision": "94.7%",
+   "recall": "100.0%",
+   "set": "held-out"
+  },
+  "compare": "https://github.com/spring-petclinic/spring-petclinic-kotlin/commit/7b45ce8",
+  "commitNote": "Snapshot: spring-petclinic/spring-petclinic-kotlin at 7b45ce8^1; migration: 7b45ce8."
+ },
+ {
+  "id": "petclinic-graphql",
+  "name": "spring-petclinic-graphql",
+  "repo": "https://github.com/spring-petclinic/spring-petclinic-graphql",
+  "description": "\"Upgrade to Spring Boot 3.0\"",
+  "eval": {
+   "named": 31,
+   "changed": 31,
+   "correct": 30,
+   "precision": "96.8%",
+   "recall": "96.8%",
+   "set": "held-out"
+  },
+  "compare": "https://github.com/spring-petclinic/spring-petclinic-graphql/commit/594bc99",
+  "commitNote": "Snapshot: spring-petclinic/spring-petclinic-graphql at 594bc99^; migration: 594bc99."
+ },
+ {
+  "id": "chaos-monkey",
+  "name": "chaos-monkey-spring-boot",
+  "repo": "https://github.com/codecentric/chaos-monkey-spring-boot",
+  "description": "Library: \"Breaking! Upgrade to Spring Boot 3\"",
+  "eval": {
+   "named": 23,
+   "changed": 29,
+   "correct": 22,
+   "precision": "95.7%",
+   "recall": "75.9%",
+   "set": "held-out"
+  },
+  "compare": "https://github.com/codecentric/chaos-monkey-spring-boot/commit/d1dd8bc",
+  "commitNote": "Snapshot: codecentric/chaos-monkey-spring-boot at d1dd8bc^; migration: d1dd8bc."
+ }
+]

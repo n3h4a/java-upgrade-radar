@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java Upgrade Radar</title>
+  <meta name="description" content="What breaks moving a Java / Spring codebase to Java 21 and Spring Boot 3, how much work it is, and in what order to do it. Runs in your browser.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="none" stroke="currentColor" stroke-width="2" opacity=".35"/><circle cx="14" cy="14" r="7" fill="none" stroke="currentColor" stroke-width="2" opacity=".6"/><path d="M14 14 L24 6" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/><circle cx="19" cy="10" r="2.4" fill="var(--critical)"/></svg>
+      <div>
+        <h1>Java Upgrade Radar</h1>
+        <p class="sub">What breaks on the way to Java 21 and Spring Boot 3, what it costs, and in what order to do it.</p>
+      </div>
+    </div>
+    <nav class="top-links">
+      <a href="https://github.com/n3h4a/java-upgrade-radar">GitHub</a>
+      <button id="theme" class="ghost" type="button" aria-label="Switch light or dark theme">Theme</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" id="input">
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="cases">Real projects</button>
+      <button role="tab" aria-selected="false" data-tab="own">Your project</button>
+    </div>
+    <div data-pane="cases">
+      <p class="hint">Open-source projects as they were the day before their real Spring Boot 3 migration. Pick one to see what the radar predicted, and how that compared with what the maintainers actually changed.</p>
+      <div id="case-list" class="cases"></div>
+    </div>
+    <div data-pane="own" hidden>
+      <p class="hint">Choose a project folder or a .zip (GitHub's "Download ZIP" works). Only build files, Java/Kotlin sources, Spring config, Dockerfiles and CI files are read, <strong>in this browser tab</strong>: nothing is uploaded.</p>
+      <div class="controls">
+        <label class="file">Choose folder<input id="folder" type="file" webkitdirectory multiple></label>
+        <label class="file">Choose .zip<input id="zip" type="file" accept=".zip,application/zip"></label>
+        <button id="example" type="button">Try the example app</button>
+        <label class="inline">Target
+          <select id="target"><option value="21">Java 21 + Boot 3</option><option value="17">Java 17 + Boot 3</option></select>
+        </label>
+      </div>
+      <p id="status" class="status" role="status"></p>
+    </div>
+  </section>
+
+  <div id="report" hidden>
+    <section class="panel">
+      <div class="headline">
+        <div>
+          <h2 id="r-title"></h2>
+          <p class="sub" id="r-stack"></p>
+        </div>
+        <div class="downloads">
+          <button id="dl-md" type="button" class="ghost">Markdown</button>
+          <button id="dl-json" type="button" class="ghost">JSON</button>
+        </div>
+      </div>
+      <div class="kpis" id="kpis"></div>
+      <div id="proof" class="proof" hidden></div>
+    </section>
+
+    <section class="panel">
+      <h2>Roadmap</h2>
+      <p class="hint">Do the phases in order: each one leaves the application releasable. Hours are required work; advised items are listed but not counted.</p>
+      <div id="phase-chart" class="bars"></div>
+      <div id="phases"></div>
+    </section>
+
+    <div class="two">
+      <section class="panel">
+        <h2>Upgrade order</h2>
+        <p class="hint">Modules in waves: each wave only depends on earlier ones, so libraries go first.</p>
+        <ol id="waves" class="waves"></ol>
+      </section>
+      <section class="panel">
+        <h2>Effort</h2>
+        <p class="hint" id="effort-hint"></p>
+        <div id="effort-chart" class="bars"></div>
+        <h3>Automate the mechanical part first</h3>
+        <p class="hint">OpenRewrite recipes for the rules found. Review the diff it makes; the radar's remaining findings are what it cannot do.</p>
+        <div class="cmd"><code id="recipes"></code><button id="copy" type="button" class="ghost">Copy</button></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>Every finding</h2>
+      <div class="controls filters">
+        <label class="inline">Severity <select id="f-sev"><option value="">All</option><option>BLOCKER</option><option>REQUIRED</option><option>ADVISED</option></select></label>
+        <label class="inline">Phase <select id="f-phase"><option value="">All</option></select></label>
+        <label class="inline grow">Search <input id="f-text" type="search" placeholder="file, rule or text"></label>
+      </div>
+      <div class="table-wrap"><table id="findings"><thead><tr><th>Severity</th><th>Rule</th><th>Where</th><th>What</th></tr></thead><tbody></tbody></table></div>
+      <p class="hint" id="f-count"></p>
+    </section>
+  </div>
+
+  <section class="panel" id="method">
+    <h2>How good are the predictions?</h2>
+    <p class="hint">The radar ran on each project at the commit before its Boot 3 migration and named the files that must change (blockers and required changes up to the Boot 3 phase, target Java 17). That list was compared with the files the migration commit really changed. Five projects were used to improve the rules; four were held out and run once. Precision: how many named files were really changed. Recall: how many changed files were named.</p>
+    <div class="table-wrap"><table id="eval"><thead><tr><th>Project</th><th>Set</th><th class="num">Named</th><th class="num">Changed</th><th>Precision</th><th>Recall</th></tr></thead><tbody></tbody></table></div>
+    <p class="hint">Misses are mostly not upgrade work: new features, regenerated code and redesigns that landed in the same pull request. Most "wrong" predictions were real problems the project fixed in a later commit. Effort is a model, not a measurement: it cannot be checked against commits. Details in <a href="https://github.com/n3h4a/java-upgrade-radar/blob/main/docs/EVALUATION.md">EVALUATION.md</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap foot"><p class="sub">java-upgrade-radar: the same Java analysis as the command line, compiled to JavaScript with TeaVM. Case studies quote short excerpts of Apache-2.0 licensed projects (Spring PetClinic, Apache Fineract, mall-swarm).</p></footer>
+
+<script src="radar.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
