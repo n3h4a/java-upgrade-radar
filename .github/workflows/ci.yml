@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build and test (scanners, rules, reports, CLI, browser build)
+        run: mvn -B verify
+
+      - name: Browser build reports exactly like the Java analysis
+        run: ./scripts/build-site.sh
+
+      - name: Assess the example app in every format
+        run: |
+          java -jar cli/target/java-upgrade-radar.jar examples/legacy-shop
+          java -jar cli/target/java-upgrade-radar.jar --format sarif --output radar.sarif examples/legacy-shop
+          java -jar cli/target/java-upgrade-radar.jar --format markdown --target-java 17 examples/legacy-shop > /dev/null
+
+  evaluate:
+    # Re-runs the comparison with real migrations. Slow (clones nine repositories), so on demand only.
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - run: mvn -B -q package -DskipTests && ./scripts/evaluate.sh "$RUNNER_TEMP/radar-eval"
