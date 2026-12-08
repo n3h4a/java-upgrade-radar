@@ -1,0 +1,31 @@
+server:
+  port: 8080
+  max-http-header-size: 16KB
+
+spring:
+  application:
+    name: orders-api
+  jpa:
+    hibernate:
+      use-new-id-generator-mappings: false
+  redis:
+    host: localhost
+    port: 6379
+  sleuth:
+    sampler:
+      probability: 0.1
+
+management:
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+logging:
+  file: logs/orders.log
+
+---
+spring:
+  profiles: docker
+  redis:
+    host: redis
