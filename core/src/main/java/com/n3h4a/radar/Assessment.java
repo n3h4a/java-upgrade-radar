@@ -59,6 +59,8 @@ public final class Assessment {
     public final List<Finding> findings = new ArrayList<>();
     public final List<String> problems = new ArrayList<>();
     public int currentJava = -1;
+    /** Highest Java level among the modules; differs from currentJava when modules target different levels. */
+    public int currentJavaHighest = -1;
     public String currentBoot;
     public String currentSpringCloud;
     public int sourceFiles;

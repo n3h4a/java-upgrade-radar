@@ -50,7 +50,9 @@ public final class Fmt {
     /** "Java 8 / Spring Boot 2.3.4 / Spring Cloud Hoxton.SR8" as far as known. */
     public static String stack(Assessment a) {
         List<String> parts = new ArrayList<>();
-        parts.add(a.currentJava > 0 ? "Java " + a.currentJava : "Java (unknown)");
+        parts.add(a.currentJava <= 0 ? "Java (unknown)"
+                : a.currentJavaHighest > a.currentJava ? "Java " + a.currentJava + "-" + a.currentJavaHighest
+                : "Java " + a.currentJava);
         if (a.currentBoot != null) {
             parts.add("Spring Boot " + a.currentBoot);
         }

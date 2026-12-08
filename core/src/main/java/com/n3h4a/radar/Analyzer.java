@@ -115,6 +115,9 @@ public final class Analyzer {
             if (m.javaVersion > 0 && (ctx.javaVersion < 0 || m.javaVersion < ctx.javaVersion)) {
                 ctx.javaVersion = m.javaVersion;
             }
+            if (m.javaVersion > a.currentJavaHighest) {
+                a.currentJavaHighest = m.javaVersion;
+            }
         }
         a.currentJava = ctx.javaVersion;
         a.currentBoot = ctx.bootVersion;
