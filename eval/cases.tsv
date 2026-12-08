@@ -1,0 +1,10 @@
+# name	repository	before	after	set	notes
+petclinic	https://github.com/spring-projects/spring-petclinic	1315cf6^	1315cf6	tuning	"Migrate to Spring Boot 3" (single commit, Maven + Gradle builds)
+petclinic-microservices	https://github.com/spring-petclinic/spring-petclinic-microservices	5786d53^	5786d53	tuning	Spring Cloud 2022, Boot 3 and Java 17 (squashed PR, 8 modules)
+petclinic-rest	https://github.com/spring-petclinic/spring-petclinic-rest	b3c928e^	b3c928e	tuning	"upgrading to SpringBoot v3"
+spring-boot-admin	https://github.com/codecentric/spring-boot-admin	0705d47a^	0705d47a	tuning	"spring boot 3 migration" (squashed PR, 670 files incl. UI and docs)
+mall-swarm	https://github.com/macrozheng/mall-swarm	9ed1453^	9ed1453	tuning	Boot 3.2, Spring Cloud 2023, JDK 17; also replaced OAuth2 with Sa-Token
+petclinic-kotlin	https://github.com/spring-petclinic/spring-petclinic-kotlin	7b45ce8^1	7b45ce8	held-out	Kotlin + Gradle Kotlin DSL (merge of the spring-boot-3 PR)
+petclinic-graphql	https://github.com/spring-petclinic/spring-petclinic-graphql	594bc99^	594bc99	held-out	"Upgrade to Spring Boot 3.0"
+chaos-monkey	https://github.com/codecentric/chaos-monkey-spring-boot	d1dd8bc^	d1dd8bc	held-out	Library: "Breaking! Upgrade to Spring Boot 3"
+fineract	https://github.com/apache/fineract	84abf365c^	bc4b70764	held-out	Apache Fineract, Gradle, 2 commits (Boot 3 bump, then Jakarta)

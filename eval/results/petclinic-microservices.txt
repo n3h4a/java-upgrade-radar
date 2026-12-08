@@ -1,0 +1,5 @@
+predicted 19  actual 23  correct 19  precision 100.0%  recall 82.6%
+missed  spring-petclinic-customers-service/src/main/java/org/springframework/samples/petclinic/customers/config/MetricConfig.java
+missed  spring-petclinic-discovery-server/pom.xml
+missed  spring-petclinic-vets-service/src/main/java/org/springframework/samples/petclinic/vets/web/VetResource.java
+missed  spring-petclinic-visits-service/src/main/java/org/springframework/samples/petclinic/visits/config/MetricConfig.java

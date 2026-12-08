@@ -1,0 +1,41 @@
+predicted 736  actual 738  correct 717  precision 97.4%  recall 97.2%
+missed  fineract-client/dependencies.gradle
+missed  fineract-doc/build.gradle
+missed  fineract-investor/build.gradle
+missed  fineract-loan/build.gradle
+missed  fineract-provider/build.gradle
+missed  fineract-provider/src/main/java/org/apache/fineract/cob/common/CustomJobParameterResolver.java
+missed  fineract-provider/src/main/java/org/apache/fineract/cob/loan/AbstractLoanItemWriter.java
+missed  fineract-provider/src/main/java/org/apache/fineract/cob/service/InlineLoanCOBExecutorServiceImpl.java
+missed  fineract-provider/src/main/java/org/apache/fineract/infrastructure/core/config/jpa/JPAConfig.java
+missed  fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/service/JobStarter.java
+missed  fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/service/jobparameterprovider/AbstractJobParameterProvider.java
+missed  fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/service/jobparameterprovider/JobParameterProvider.java
+missed  fineract-provider/src/main/java/org/apache/fineract/infrastructure/jobs/service/jobparameterprovider/LoanCOBJobParameterProvider.java
+missed  fineract-provider/src/main/java/org/apache/fineract/infrastructure/security/vote/SelfServiceUserAccessVote.java
+missed  fineract-provider/src/main/java/org/apache/fineract/infrastructure/security/vote/SelfServiceUserAuthorizationManager.java
+missed  fineract-provider/src/main/java/org/apache/fineract/portfolio/loanaccount/jobs/recalculateinterestforloan/RecalculateInterestForLoanTasklet.java
+missed  fineract-provider/src/test/java/org/apache/fineract/cob/loan/LoanItemWriterStepDefinitions.java
+missed  fineract-provider/src/test/java/org/apache/fineract/infrastructure/classpath/ClasspathDuplicatesStepDefinitions.java
+missed  fineract-war/build.gradle
+missed  gradle/wrapper/gradle-wrapper.properties
+missed  integration-tests/src/test/java/org/apache/fineract/integrationtests/client/CallSubject.java
+extra   custom/acme/event/starter/src/main/resources/META-INF/spring.factories  (BOOT-AUTOCONFIG-REGISTRATION line 1)
+extra   custom/acme/loan/job/src/test/java/AcmeNoopJobTaskletTest.java  (TEST-JUNIT4 line 47)
+extra   custom/acme/loan/starter/src/main/resources/META-INF/spring.factories  (BOOT-AUTOCONFIG-REGISTRATION line 1)
+extra   custom/acme/note/starter/src/main/resources/META-INF/spring.factories  (BOOT-AUTOCONFIG-REGISTRATION line 1)
+extra   fineract-avro-schemas/build.gradle  (BUILD-JAVA-LEVEL-17 line 60)
+extra   fineract-provider/src/main/java/org/apache/fineract/mix/service/XBRLResultServiceImpl.java  (JDK-NASHORN line 48)
+extra   fineract-provider/src/main/resources/application.properties  (BOOT-PROPERTIES-2X line 227)
+extra   fineract-provider/src/test/java/org/apache/fineract/cob/loan/AddPeriodicAccrualEntriesBusinessStepTest.java  (TEST-JUNIT4 line 69)
+extra   fineract-provider/src/test/java/org/apache/fineract/cob/loan/SetLoanDelinquencyTagsBusinessStepTest.java  (TEST-JUNIT4 line 98)
+extra   fineract-provider/src/test/java/org/apache/fineract/infrastructure/businessdate/data/BusinessDataSerialized.java  (TEST-JUNIT4 line 35)
+extra   fineract-provider/src/test/java/org/apache/fineract/infrastructure/businessdate/data/BusinessDataTypeTest.java  (TEST-JUNIT4 line 28)
+extra   fineract-provider/src/test/java/org/apache/fineract/infrastructure/businessdate/mapper/BusinessDateMapperTest.java  (TEST-JUNIT4 line 37)
+extra   fineract-provider/src/test/java/org/apache/fineract/infrastructure/businessdate/validator/BusinessDateValidatorTest.java  (TEST-JUNIT4 line 36)
+extra   fineract-provider/src/test/java/org/apache/fineract/infrastructure/core/config/EnableFineractEventListenerConditionTest.java  (TEST-JUNIT4 line 59)
+extra   fineract-provider/src/test/java/org/apache/fineract/infrastructure/dataqueries/service/DatatableExportUtilTest.java  (TEST-JUNIT4 line 30)
+extra   fineract-provider/src/test/java/org/apache/fineract/infrastructure/event/external/service/message/MessageFactoryTest.java  (TEST-JUNIT4 line 39)
+extra   fineract-provider/src/test/java/org/apache/fineract/infrastructure/jobs/service/increasedateby1day/increasebusinessdateby1day/IncreaseBusinessDateBy1DayTaskletTest.java  (TEST-JUNIT4 line 60)
+extra   fineract-provider/src/test/java/org/apache/fineract/infrastructure/jobs/service/increasedateby1day/increasecobdateby1day/IncreaseCobDateBy1DayTaskletTest.java  (TEST-JUNIT4 line 60)
+extra   fineract-provider/src/test/java/org/apache/fineract/portfolio/loanaccount/domain/LoanChargeEffectiveDueDateComparatorTest.java  (TEST-JUNIT4 line 33)

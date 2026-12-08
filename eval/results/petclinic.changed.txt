@@ -1,0 +1,15 @@
+pom.xml
+src/main/java/org/springframework/samples/petclinic/model/BaseEntity.java
+src/main/java/org/springframework/samples/petclinic/model/NamedEntity.java
+src/main/java/org/springframework/samples/petclinic/model/Person.java
+src/main/java/org/springframework/samples/petclinic/owner/Owner.java
+src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java
+src/main/java/org/springframework/samples/petclinic/owner/Pet.java
+src/main/java/org/springframework/samples/petclinic/owner/PetController.java
+src/main/java/org/springframework/samples/petclinic/owner/PetType.java
+src/main/java/org/springframework/samples/petclinic/owner/Visit.java
+src/main/java/org/springframework/samples/petclinic/owner/VisitController.java
+src/main/java/org/springframework/samples/petclinic/vet/Specialty.java
+src/main/java/org/springframework/samples/petclinic/vet/Vet.java
+src/main/java/org/springframework/samples/petclinic/vet/Vets.java
+src/test/java/org/springframework/samples/petclinic/model/ValidatorTests.java

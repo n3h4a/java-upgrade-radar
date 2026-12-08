@@ -1,0 +1,3 @@
+predicted 36  actual 36  correct 35  precision 97.2%  recall 97.2%
+missed  src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java
+extra   .github/workflows/maven-build.yml  (RUN-CI line 19)
